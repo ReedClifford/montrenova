@@ -12,7 +12,8 @@ class PublicCatalogController extends Controller
 {
     public function index(Request $request)
     {
-        $selectedCategory = trim((string) $request->query('category', 'all'));
+        $category = $request->query('category');
+        $selectedCategory = is_string($category) ? trim($category) : 'all';
 
         $catalogSource = CatalogWatch::query()
             ->where('is_visible', true)

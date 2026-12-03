@@ -191,19 +191,21 @@ const changeCategory = (category = "all") => {
         return;
     }
 
-    isCatalogLoading.value = true;
-
     router.get(
-        route("public.catalog"),
+        route("public.catalog", {}, false),
 
         normalizeCategory(category) === "all" ? {} : { category },
 
         {
             preserveScroll: true,
 
-            preserveState: false,
+            preserveState: true,
 
             replace: true,
+
+            onStart: () => {
+                isCatalogLoading.value = true;
+            },
 
             onFinish: () => {
                 isCatalogLoading.value = false;
